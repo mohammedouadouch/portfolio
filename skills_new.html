@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style_professional.css">
+    <title>Compétences - Mohammed Ouadouch</title>
+    <style>
+        /* Styles spécifiques à la page compétences */
+        .skills-section {
+            padding: 5rem 0;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .skill-card {
+            background-color: rgba(17, 17, 17, 0.7);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            z-index: 1;
+        }
+        
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(7, 57, 123, 0.1), transparent);
+            z-index: -1;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-10px) scale(1.02) rotateX(5deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .skill-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        
+        .skill-card:hover .skill-icon {
+            transform: scale(1.2);
+            color: var(--accent-color);
+        }
+        
+        .skill-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--light-text);
+        }
+        
+        .skill-description {
+            color: var(--gray-text);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .skill-details {
+            margin-top: auto;
+        }
+        
+        .skill-progress {
+            margin-bottom: 1.5rem;
+        }
+        
+        .skill-progress-title {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .skill-progress-bar {
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .skill-progress-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .skill-tag {
+            padding: 0.3rem 0.8rem;
+            background-color: rgba(7, 57, 123, 0.2);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-tag:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .skill-more {
+            margin-top: 1rem;
+            color: var(--primary-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-more:hover {
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+        
+        .skill-details-content {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .skill-details-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        .skill-details-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .skill-details-list li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .skill-details-list li::before {
+            content: "•";
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        /* Effet 3D pour les cartes */
+        .skill-card-3d-container {
+            perspective: 1000px;
+        }
+        
+        .skill-card {
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+        
+        /* Animation pour les barres de progression */
+        @keyframes fillProgress {
+            from { width: 0; }
+            to { width: var(--progress); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Curseur personnalisé -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Animation de chargement -->
+    <div id="loading">
+        <div class="loader-professional">
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+        </div>
+        <span class="loading-text">Chargement...</span>
+    </div>
+
+    <!-- Contenu principal -->
+    <div id="content" style="display: none;">
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-container">
+                <div class="logo" data-aos="zoom-in" data-aos-duration="1500">
+                    Mohammed <span>Ouadouch</span>
+                </div>
+            
+                <div class="links">
+                    <div class="link"><a href="index.html">Accueil</a></div>
+                    <div class="link"><a href="about_new.html">À propos</a></div>
+                    <div class="link"><a href="skills_new.html">Compétences</a></div>
+                    <div class="link"><a href="projects_new.html">Projets</a>
+                    <a href="projects_new.html">Projets</a>
+                    <a href="services_new.html">Services</a></div>
+                    <div class="link"><a href="index.html#contact">Contact</a></div>
+                </div>
+                <i class="fa-solid fa-bars hamburg" onclick="toggleMenu()"></i>
+            </div>
+            <div class="dropdown">
+                <div class="links">
+                    <a href="index.html">Accueil</a>
+                    <a href="about_new.html">À propos</a>
+                    <a href="skills_new.html">Compétences</a>
+                    <a href="projects_new.html">Projets</a>
+                    <a href="services_new.html">Services</a>
+                    <a href="index.html#contact">Contact</a>
+                    <i class="fa-solid fa-xmark cancel" onclick="toggleMenu()"></i>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Indicateur de progression -->
+        <div class="scroll-progress"></div>
+
+        <!-- Section Compétences -->
+        <section class="skills-section">
+            <div class="container">
+                <h1 class="section-title" data-aos="fade-up" data-aos-duration="1500">Mes Compétences</h1>
+                <p class="section-description" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="200">
+                    Découvrez mon expertise technique et mes compétences professionnelles acquises au cours de ma formation et de mes projets.
+                </p>
+                
+                <div class="skills-grid">
+                    <!-- Compétence 1: HTML & CSS -->
+                    <div class="skill-card-3d-container" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="300">
+                        <div class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h3 class="skill-title">HTML & CSS</h3>
+                            <p class="skill-description">
+                                Expertise dans la création de pages web responsives et visuellement attrayantes avec les dernières techniques HTML et CSS.
+                            </p>
+                            <div class="skill-details">
+                                <div class="skill-progress">
+                                    <div class="skill-progress-title">
+                                        <span>Maîtrise</span>
+                                        <span>90%</span>
+                                    </div>
+                                    <div class="skill-progress-bar">
+                                        <div class="skill-progress-fill" style="--progress: 90%"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-tags">
+                                    <span class="skill-tag">HTML5</span>
+                                    <span class="skill-tag">CSS3</span>
+                                    <span class="skill-tag">Responsive</span>
+                                </div>
+                                <div class="skill-more" onclick="toggleSkillDetails('html-css-details')">
+                                    <span>Voir plus</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div id="html-css-details" class="skill-details-content">
+                                    <ul class="skill-details-list">
+                                        <li>Design responsif avec Flexbox & Grid</li>
+                                        <li>Animations et transitions CSS</li>
+                                        <li>Compatibilité multi-navigateurs</li>
+                                        <li>Préprocesseurs CSS (SASS)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Compétence 2: JavaScript -->
+                    <div class="skill-card-3d-container" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="400">
+                        <div class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-brands fa-js"></i>
+                            </div>
+                            <h3 class="skill-title">JavaScript</h3>
+                            <p class="skill-description">
+                                Maîtrise de JavaScript, y compris les fonctionnalités ES6, pour construire des applications web interactives.
+                            </p>
+                            <div class="skill-details">
+                                <div class="skill-progress">
+                                    <div class="skill-progress-title">
+                                        <span>Maîtrise</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="skill-progress-bar">
+                                        <div class="skill-progress-fill" style="--progress: 85%"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-tags">
+                                    <span class="skill-tag">ES6+</span>
+                                    <span class="skill-tag">DOM</span>
+                                    <span class="skill-tag">Async</span>
+                                </div>
+                                <div class="skill-more" onclick="toggleSkillDetails('js-details')">
+                                    <span>Voir plus</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div id="js-details" class="skill-details-content">
+                                    <ul class="skill-details-list">
+                                        <li>Manipulation du DOM</li>
+                                        <li>Gestion des événements</li>
+                                        <li>JavaScript asynchrone (Promises, async/await)</li>
+                                        <li>Fetch API et AJAX</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Compétence 3: Sécurité Informatique -->
+                    <div class="skill-card-3d-container" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="500">
+                        <div class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-solid fa-shield-alt"></i>
+                            </div>
+                            <h3 class="skill-title">Sécurité Informatique</h3>
+                            <p class="skill-description">
+                                Connaissances des principes de sécurité et des bonnes pratiques pour construire des applications web sécurisées et résilientes.
+                            </p>
+                            <div class="skill-details">
+                                <div class="skill-progress">
+                                    <div class="skill-progress-title">
+                                        <span>Maîtrise</span>
+                                        <span>80%</span>
+                                    </div>
+                                    <div class="skill-progress-bar">
+                                        <div class="skill-progress-fill" style="--progress: 80%"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-tags">
+                                    <span class="skill-tag">Kali Linux</span>
+                                    <span class="skill-tag">Pentest</span>
+                                    <span class="skill-tag">OWASP</span>
+                                </div>
+                                <div class="skill-more" onclick="toggleSkillDetails('security-details')">
+                                    <span>Voir plus</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div id="security-details" class="skill-details-content">
+                                    <ul class="skill-details-list">
+                                        <li>Meilleures pratiques pour la sécurité des applications web</li>
+                                        <li>Utilisation d'outils comme Nmap, Metasploit, Wireshark</li>
+                                        <li>Analyse des vulnérabilités avec OpenVAS</li>
+                                        <li>Détection d'intrusion avec Snort</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Compétence 4: Gestion de Bases de Données -->
+                    <div class="skill-card-3d-container" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="600">
+                        <div class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-solid fa-database"></i>
+                            </div>
+                            <h3 class="skill-title">Gestion de Bases de Données</h3>
+                            <p class="skill-description">
+                                Expérience avec les systèmes de bases de données comme MySQL et SQL Server pour un stockage et une récupération efficaces des données.
+                            </p>
+                            <div class="skill-details">
+                                <div class="skill-progress">
+                                    <div class="skill-progress-title">
+                                        <span>Maîtrise</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="skill-progress-bar">
+                                        <div class="skill-progress-fill" style="--progress: 85%"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-tags">
+                                    <span class="skill-tag">MySQL</span>
+                                    <span class="skill-tag">SQL Server</span>
+                                    <span class="skill-tag">SQL</span>
+                                </div>
+                                <div class="skill-more" onclick="toggleSkillDetails('database-details')">
+                                    <span>Voir plus</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div id="database-details" class="skill-details-content">
+                                    <ul class="skill-details-list">
+                                        <li>Conception et modélisation de bases de données</li>
+                                        <li>Optimisation des requêtes SQL</li>
+                                        <li>Gestion des transactions et de la sécurité</li>
+                                        <li>Intégration avec des applications web</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Compétence 5: Réseaux -->
+                    <div class="skill-card-3d-container" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="700">
+                        <div class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-solid fa-network-wired"></i>
+                            </div>
+                            <h3 class="skill-title">Réseaux</h3>
+                            <p class="skill-description">
+                                Compréhension des concepts de réseaux, y compris les protocoles, le routage et la sécurité des réseaux.
+                            </p>
+                            <div class="skill-details">
+                                <div class="skill-progress">
+                                    <div class="skill-progress-title">
+                                        <span>Maîtrise</span>
+                                        <span>75%</span>
+                                    </div>
+                                    <div class="skill-progress-bar">
+                                        <div class="skill-progress-fill" style="--progress: 75%"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-tags">
+                                    <span class="skill-tag">TCP/IP</span>
+                                    <span class="skill-tag">CCNA</span>
+                                    <span class="skill-tag">Routage</span>
+                                </div>
+                                <div class="skill-more" onclick="toggleSkillDetails('network-details')">
+                                    <span>Voir plus</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div id="network-details" class="skill-details-content">
+                                    <ul class="skill-details-list">
+                                        <li>Protocoles TCP/IP, UDP, et HTTP</li>
+                                        <li>Configuration et gestion des pare-feu</li>
+                                        <li>Administration de serveurs</li>
+                                        <li>Outils de dépannage des réseaux</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Compétence 6: WordPress -->
+                    <div class="skill-card-3d-container" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="800">
+                        <div class="skill-card">
+                            <div class="skill-icon">
+                                <i class="fa-brands fa-wordpress"></i>
+                            </div>
+                            <h3 class="skill-title">WordPress</h3>
+                            <p class="skill-description">
+                                Développement et personnalisation des thèmes et plugins WordPress pour répondre aux besoins des clients.
+                            </p>
+                            <div class="skill-details">
+                                <div class="skill-progress">
+                                    <div class="skill-progress-title">
+                                        <span>Maîtrise</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="skill-progress-bar">
+                                        <div class="skill-progress-fill" style="--progress: 85%"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-tags">
+                                    <span class="skill-tag">Thèmes</span>
+                                    <span class="skill-tag">Plugins</span>
+                                    <span class="skill-tag">WooCommerce</span>
+                                </div>
+                                <div class="skill-more" onclick="toggleSkillDetails('wordpress-details')">
+                                    <span>Voir plus</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div id="wordpress-details" class="skill-details-content">
+                                    <ul class="skill-details-list">
+                                        <li>Personnalisation de thèmes</li>
+                                        <li>Développement de plugins</li>
+                                        <li>Intégration WooCommerce</li>
+                                        <li>Optimisation des performances</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-logo">
+                        Mohammed <span>Ouadouch</span>
+                    </div>
+                    <div class="footer-links">
+                        <a href="index.html">Accueil</a>
+                        <a href="about_new.html">À propos</a>
+                        <a href="skills_new.html">Compétences</a>
+                        <a href="projects_new.html">Projets</a>
+                    <a href="projects_new.html">Projets</a>
+                    <a href="services_new.html">Services</a>
+                        <a href="index.html#contact">Contact</a>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Mohammed Ouadouch. Tous droits réservés.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Particules d'arrière-plan -->
+    <div id="particles-js"></div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        AOS.init({offset: 0});
+        
+        // Animation des barres de progression
+        document.addEventListener('DOMContentLoaded', function() {
+            // Attendre que le contenu soit affiché
+            setTimeout(() => {
+                const progressBars = document.querySelectorAll('.skill-progress-fill');
+                progressBars.forEach(bar => {
+                    const progress = bar.style.getPropertyValue('--progress');
+                    bar.style.width = progress;
+                });
+            }, 3000); // Délai pour permettre l'affichage du contenu
+        });
+        
+        // Fonction pour afficher/masquer les détails des compétences
+        function toggleSkillDetails(id) {
+            const detailsElement = document.getElementById(id);
+            const button = detailsElement.previousElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (detailsElement.classList.contains('active')) {
+                detailsElement.classList.remove('active');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+                button.querySelector('span').textContent = 'Voir plus';
+            } else {
+                detailsElement.classList.add('active');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+                button.querySelector('span').textContent = 'Voir moins';
+            }
+        }
+        
+        // Effet 3D au survol des cartes
+        const cards = document.querySelectorAll('.skill-card');
+        
+        cards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+            });
+        });
+    </script>
+    <script src="script_new.js"></script>
+</body>
+</html>

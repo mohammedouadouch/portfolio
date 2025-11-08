@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style_professional.css">
+    <title>Mes Projets - Mohammed Ouadouch</title>
+</head>
+<body>
+    <!-- Curseur personnalisé -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Animation de chargement -->
+    <div id="loading">
+        <div class="loader-professional">
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+        </div>
+        <span class="loading-text">Chargement...</span>
+    </div>
+
+    <!-- Contenu principal -->
+    <div id="content" style="display: none;">
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-container">
+                <div class="logo" data-aos="zoom-in" data-aos-duration="1500">
+                    Mohammed <span>Ouadouch</span>
+                </div>
+          
+                <div class="links">
+                    <div class="link" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="100"><a href="index.html">Accueil</a></div>
+                    <div class="link" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="200"><a href="about_new.html">À propos</a></div>
+                    <div class="link" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="300"><a href="skills_new.html">Compétences</a></div>
+                    <div class="link" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="400"><a href="projects_new.html">Projets</a></div>
+                    <div class="link" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="500"><a href="services_new.html">Services</a></div>
+                    <div class="link" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="600"><a href="#contact">Contact</a></div>
+                </div>
+                <i class="fa-solid fa-bars hamburg" onclick="toggleMenu()"></i>
+            </div>
+            <div class="dropdown">
+                <div class="links">
+                    <a href="index.html">Accueil</a>
+                    <a href="about_new.html">À propos</a>
+                    <a href="skills_new.html">Compétences</a>
+                    <a href="projects_new.html">Projets</a>
+                    <a href="services_new.html">Services</a>
+                    <a href="#contact">Contact</a>
+                    <i class="fa-solid fa-xmark cancel" onclick="toggleMenu()"></i>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Indicateur de progression -->
+        <div class="scroll-progress"></div>
+
+        <!-- Section Projets -->
+        <section class="projects-section">
+            <div class="container">
+                <!-- En-tête de la section -->
+                <div class="section-header" data-aos="fade-up" data-aos-duration="1500">
+                    <h1>Mes Projets</h1>
+                    <p>Découvrez une sélection de mes réalisations les plus remarquables, démontrant ma maîtrise du développement web et ma créativité en matière de design.</p>
+                </div>
+
+                <!-- Grille de projets -->
+                <div class="projects-grid">
+                    <!-- Projet 1 : Arcanum -->
+                    <div class="project-item" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="100">
+                        <div class="project-card-wrapper">
+                            <div class="project-image-container">
+                                <div class="project-placeholder arcanum-bg">
+                                    <i class="fas fa-book-open"></i>
+                                </div>
+                                <div class="project-overlay">
+                                    <a href="https://mohammedouadouch.github.io/Arcanum/" target="_blank" class="project-link">
+                                        <i class="fas fa-external-link-alt"></i> Voir le projet
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3>Arcanum</h3>
+                                <p class="project-description">Un projet innovant combinant design élégant et fonctionnalités avancées. Arcanum offre une expérience utilisateur immersive avec des animations fluides et une interface intuitive.</p>
+                                <div class="project-tags">
+                                    <span class="tag">HTML5</span>
+                                    <span class="tag">CSS3</span>
+                                    <span class="tag">JavaScript</span>
+                                </div>
+                                <a href="https://mohammedouadouch.github.io/Arcanum/" target="_blank" class="project-btn">Visiter <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projet 2 : Portfolio Personnel -->
+                    <div class="project-item" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="200">
+                        <div class="project-card-wrapper">
+                            <div class="project-image-container">
+                                <div class="project-placeholder portfolio-bg">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                                <div class="project-overlay">
+                                    <a href="https://mohammedouadouch.github.io/portfolio-v1.3/" target="_blank" class="project-link">
+                                        <i class="fas fa-external-link-alt"></i> Voir le projet
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3>Portfolio Personnel</h3>
+                                <p class="project-description">Mon portfolio personnel v1.3, un site moderne et interactif présentant mes compétences, mes projets et mes services. Conçu avec une attention particulière aux détails et aux performances.</p>
+                                <div class="project-tags">
+                                    <span class="tag">HTML5</span>
+                                    <span class="tag">CSS3</span>
+                                    <span class="tag">JavaScript</span>
+                                    <span class="tag">Responsive</span>
+                                </div>
+                                <a href="https://mohammedouadouch.github.io/portfolio-v1.3/" target="_blank" class="project-btn">Visiter <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projet 3 : Calculatrice de Calories -->
+                    <div class="project-item" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="300">
+                        <div class="project-card-wrapper">
+                            <div class="project-image-container">
+                                <div class="project-placeholder calculator-bg">
+                                    <i class="fas fa-calculator"></i>
+                                </div>
+                                <div class="project-overlay">
+                                    <a href="https://mohammedouadouch.github.io/Calculatrice-de-Calories/" target="_blank" class="project-link">
+                                        <i class="fas fa-external-link-alt"></i> Voir le projet
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3>Calculatrice de Calories</h3>
+                                <p class="project-description">Une application web pratique pour calculer et suivre votre consommation de calories. Interface conviviale avec des fonctionnalités avancées de suivi nutritionnel et d'analyse des données.</p>
+                                <div class="project-tags">
+                                    <span class="tag">HTML5</span>
+                                    <span class="tag">CSS3</span>
+                                    <span class="tag">JavaScript</span>
+                                    <span class="tag">Calcul</span>
+                                </div>
+                                <a href="https://mohammedouadouch.github.io/Calculatrice-de-Calories/" target="_blank" class="project-btn">Visiter <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projet 4 : Puzzle -->
+                    <div class="project-item" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="400">
+                        <div class="project-card-wrapper">
+                            <div class="project-image-container">
+                                <div class="project-placeholder puzzle-bg">
+                                    <i class="fas fa-puzzle-piece"></i>
+                                </div>
+                                <div class="project-overlay">
+                                    <a href="https://mohammedouadouch.github.io/Puzzle/" target="_blank" class="project-link">
+                                        <i class="fas fa-external-link-alt"></i> Voir le projet
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3>Puzzle</h3>
+                                <p class="project-description">Un jeu de puzzle interactif développé en JavaScript pur. Offre une expérience ludique avec des niveaux de difficulté progressifs et une interface intuitive pour tous les âges.</p>
+                                <div class="project-tags">
+                                    <span class="tag">HTML5</span>
+                                    <span class="tag">CSS3</span>
+                                    <span class="tag">JavaScript</span>
+                                    <span class="tag">Jeu</span>
+                                </div>
+                                <a href="https://mohammedouadouch.github.io/Puzzle/" target="_blank" class="project-btn">Visiter <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Contact -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2 data-aos="fade-up" data-aos-duration="1500">Intéressé par mes services ?</h2>
+                <div class="contact-grid">
+                    <div class="contact-info" data-aos="fade-right" data-aos-duration="1500" data-aos-delay="300">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <p>ouadouchmohamed862@gmail.com</p>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>Maroc</p>
+                        </div>
+                        <div class="social-links">
+                            <a href="https://github.com/Meddoua/Meddoua" target="_blank"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://www.instagram.com/mohammedouadouch_" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="https://www.linkedin.com/in/mohammed ouadouch" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                    <form class="contact-form" data-aos="fade-left" data-aos-duration="1500" data-aos-delay="500">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Votre nom" required>
+                            <label for="name">Nom</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Votre email" required>
+                            <label for="email">Email</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="subject" placeholder="Sujet" required>
+                            <label for="subject">Sujet</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" placeholder="Votre message" required></textarea>
+                            <label for="message">Message</label>
+                        </div>
+                        <button type="submit" class="submit-btn">Envoyer <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-logo">
+                        Mohammed <span>Ouadouch</span>
+                    </div>
+                    <div class="footer-links">
+                        <a href="index.html">Accueil</a>
+                        <a href="about_new.html">À propos</a>
+                        <a href="skills_new.html">Compétences</a>
+                        <a href="projects_new.html">Projets</a>
+                        <a href="services_new.html">Services</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Particules d'arrière-plan -->
+    <div id="particles-js"></div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        AOS.init({offset: 0});
+    </script>
+    <script src="script_new.js"></script>
+</body>
+</html>
